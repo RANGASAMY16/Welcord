@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WELCORD</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="Welcord.css">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+
+</head>
+<body class="antialiased">
+
+    <!-- Header & Navigation -->
+    <header class="bg-white/80 backdrop-blur-lg sticky top-0 z-50 shadow-sm">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#" class="brand-logo text-3xl font-bold text-gray-800" onclick="showPage('home')">WELCORD</a>
+            <div class="hidden md:flex items-center space-x-8">
+                <a href="#" class="text-gray-600 hover:text-gray-900 transition duration-300" onclick="showPage('home')">Home</a>
+                <a href="#" class="text-gray-600 hover:text-gray-900 transition duration-300" onclick="showPage('collection')">Collection</a>
+                <a href="#" class="text-gray-600 hover:text-gray-900 transition duration-300" onclick="showPage('contact')">Contact Us</a>
+            </div>
+            <button id="mobile-menu-button" class="md:hidden text-gray-800 focus:outline-none">
+                <i class="fas fa-bars text-2xl"></i>
+            </button>
+        </nav>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-gray-800 text-white">
+            <a href="#" class="block py-3 px-6 text-center hover:bg-gray-700 transition duration-300" onclick="showPage('home'); toggleMobileMenu();">Home</a>
+            <a href="#" class="block py-3 px-6 text-center hover:bg-gray-700 transition duration-300" onclick="showPage('collection'); toggleMobileMenu();">Collection</a>
+            <a href="#" class="block py-3 px-6 text-center hover:bg-gray-700 transition duration-300" onclick="showPage('contact'); toggleMobileMenu();">Contact Us</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- Home Page -->
+        <section id="home" class="page">
+            <!-- Hero Section -->
+            <div class="bg-gradient-to-r from-stone-100 to-rose-100 h-[85vh] flex items-center">
+                <div class="container mx-auto px-6 text-center">
+                    <h1 class="text-4xl md:text-6xl font-bold text-gray-800 mb-4 leading-tight">Elegance in Every Thread</h1>
+                    <p class="text-lg text-gray-600 max-w-2xl mx-auto mb-8">Discover our new collection, crafted with passion and designed for the modern muse.</p>
+                    <button class="btn-animated bg-gray-800 text-white font-semibold py-3 px-8 rounded-full shadow-lg" onclick="showPage('collection')">
+                        Explore Collection
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Upcoming Collections -->
+            <div class="py-20 bg-white">
+                <div class="container mx-auto px-6">
+                    <h2 class="text-3xl md:text-4xl text-center font-bold text-gray-800 mb-12">Upcoming Arrivals</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+                        <!-- Upcoming Item 1 -->
+                        <div class="bg-stone-50 rounded-lg overflow-hidden product-card">
+                            <img src="https://placehold.co/600x800/d1c4e9/4527a0?text=AURA" alt="Upcoming Dress 1" class="w-full h-96 object-cover">
+                            <div class="p-6">
+                                <h3 class="text-xl font-bold text-gray-800">The "Aura" Gown</h3>
+                                <p class="text-gray-600 mt-2">Coming this fall. A masterpiece of silk and moonlight.</p>
+                            </div>
+                        </div>
+                        <!-- Upcoming Item 2 -->
+                        <div class="bg-rose-50 rounded-lg overflow-hidden product-card">
+                            <img src="https://placehold.co/600x800/f8bbd0/c2185b?text=SERENE" alt="Upcoming Dress 2" class="w-full h-96 object-cover">
+                            <div class="p-6">
+                                <h3 class="text-xl font-bold text-gray-800">The "Serene" Blouse</h3>
+                                <p class="text-gray-600 mt-2">Effortless chic for your everyday adventures. Launching soon.</p>
+                            </div>
+                        </div>
+                        <!-- Upcoming Item 3 -->
+                        <div class="bg-sky-50 rounded-lg overflow-hidden product-card">
+                            <img src="https://placehold.co/600x800/b3e5fc/0277bd?text=NOVA" alt="Upcoming Dress 3" class="w-full h-96 object-cover">
+                            <div class="p-6">
+                                <h3 class="text-xl font-bold text-gray-800">The "Nova" Suit</h3>
+                                <p class="text-gray-600 mt-2">Power dressing redefined. Arriving in winter.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Collection Page -->
+        <section id="collection" class="page hidden py-20">
+            <div class="container mx-auto px-6">
+                <h2 class="text-3xl md:text-4xl text-center font-bold text-gray-800 mb-12">Our Signature Collection</h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+                    <!-- Product 1 -->
+                    <div class="bg-white rounded-lg shadow-md overflow-hidden product-card">
+                        <img src="Images/1.jpg" alt="Dress 1" class="w-full h-80 object-cover">
+                        <div class="p-5">
+                            <h3 class="text-lg font-bold text-gray-800"> Formal checked orange shirt</h3>
+                            <p class="text-gray-700 font-semibold mt-1">$249.99</p>
+                            <p class="text-gray-500 text-sm mt-2">A flowing dream in pastel chiffon, perfect for summer evenings.</p>
+                            <div class="flex items-center mt-3">
+                                <i class="fas fa-star star-gold"></i>
+                                <i class="fas fa-star star-gold"></i>
+                                <i class="fas fa-star star-gold"></i>
+                                <i class="fas fa-star star-gold"></i>
+                                <i class="fas fa-star-half-alt star-gold"></i>
+                                <span class="text-xs text-gray-500 ml-2">(4.5/5)</span>
+                            </div>
+                        </div>
+                    </div>
+                     <!-- Product 2 -->
+                    <div class="bg-white rounded-lg shadow-md overflow-hidden product-card">
+                        <img src="Images/2.jpg" alt="Dress 2" class="w-full h-80 object-cover">
+                        <div class="p-5">
+                            <h3 class="text-lg font-bold text-gray-800">Red pant</h3>
+                            <p class="text-gray-700 font-semibold mt-1">$320.00</p>
+                            <p class="text-gray-500 text-sm mt-2">A bold statement piece, tailored to perfection for grand occasions.</p>
+                            <div class="flex items-center mt-3">
+                                <i class="fas fa-star star-gold"></i>
+                                <i class="fas fa-star star-gold"></i>
+                                <i class="fas fa-star star-gold"></i>
+                                <i class="fas fa-star star-gold"></i>
+                                <i class="fas fa-star star-gold"></i>
+                                <span class="text-xs text-gray-500 ml-2">(5/5)</span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Product 3 -->
+                    <div class="bg-white rounded-lg shadow-md overflow-hidden product-card">
+                        <img src="Images/3.jpg" alt="Dress 3" class="w-full h-80 object-cover">
+                        <div class="p-5">
+                            <h3 class="text-lg font-bold text-gray-800">White pant</h3>
+                            <p class="text-gray-700 font-semibold mt-1">$180.50</p>
+                            <p class="text-gray-500 text-sm mt-2">Sophistication meets street style. Versatile and empowering.</p>
+                            <div class="flex items-center mt-3">
+                                <i class="fas fa-star star-gold"></i>
+                                <i class="fas fa-star star-gold"></i>
+                                <i class="fas fa-star star-gold"></i>
+                                <i class="fas fa-star star-gold"></i>
+                                <i class="far fa-star star-gold"></i>
+                                <span class="text-xs text-gray-500 ml-2">(4/5)</span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Product 4 -->
+                    <div class="bg-white rounded-lg shadow-md overflow-hidden product-card">
+                        <img src="Images/4.jpg" alt="Dress 4" class="w-full h-80 object-cover">
+                        <div class="p-5">
+                            <h3 class="text-lg font-bold text-gray-800">Meadow Sundress Shirt</h3>
+                            <p class="text-gray-700 font-semibold mt-1">$125.00</p>
+                            <p class="text-gray-500 text-sm mt-2">Light, airy, and floral. Your perfect companion for a sunny day.</p>
+                            <div class="flex items-center mt-3">
+                                <i class="fas fa-star star-gold"></i>
+                                <i class="fas fa-star star-gold"></i>
+                                <i class="fas fa-star star-gold"></i>
+                                <i class="fas fa-star star-gold"></i>
+                                <i class="fas fa-star-half-alt star-gold"></i>
+                                <span class="text-xs text-gray-500 ml-2">(4.7/5)</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-lg shadow-md overflow-hidden product-card">
+                        <img src="Images/5.jpg" alt="Dress 4" class="w-full h-80 object-cover">
+                        <div class="p-5">
+                            <h3 class="text-lg font-bold text-gray-800">Track pant</h3>
+                            <p class="text-gray-700 font-semibold mt-1">$125.00</p>
+                            <p class="text-gray-500 text-sm mt-2">Light, airy, and floral. Your perfect companion for a sunny day.</p>
+                            <div class="flex items-center mt-3">
+                                <i class="fas fa-star star-gold"></i>
+                                <i class="fas fa-star star-gold"></i>
+                                <i class="fas fa-star star-gold"></i>
+                                <i class="fas fa-star star-gold"></i>
+                                <i class="fas fa-star-half-alt star-gold"></i>
+                                <span class="text-xs text-gray-500 ml-2">(4.7/5)</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-lg shadow-md overflow-hidden product-card">
+                        <img src="Images/6.jpg" alt="Dress 4" class="w-full h-80 object-cover">
+                        <div class="p-5">
+                            <h3 class="text-lg font-bold text-gray-800">Normal pant</h3>
+                            <p class="text-gray-700 font-semibold mt-1">$125.00</p>
+                            <p class="text-gray-500 text-sm mt-2">Light, airy, and floral. Your perfect companion for a sunny day.</p>
+                            <div class="flex items-center mt-3">
+                                <i class="fas fa-star star-gold"></i>
+                                <i class="fas fa-star star-gold"></i>
+                                <i class="fas fa-star star-gold"></i>
+                                <i class="fas fa-star star-gold"></i>
+                                <i class="fas fa-star-half-alt star-gold"></i>
+                                <span class="text-xs text-gray-500 ml-2">(4.7/5)</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-lg shadow-md overflow-hidden product-card">
+                        <img src="Images/7.jpg" alt="Dress 4" class="w-full h-80 object-cover">
+                        <div class="p-5">
+                            <h3 class="text-lg font-bold text-gray-800">Meadow Sundress</h3>
+                            <p class="text-gray-700 font-semibold mt-1">$125.00</p>
+                            <p class="text-gray-500 text-sm mt-2">Light, airy, and floral. Your perfect companion for a sunny day.</p>
+                            <div class="flex items-center mt-3">
+                                <i class="fas fa-star star-gold"></i>
+                                <i class="fas fa-star star-gold"></i>
+                                <i class="fas fa-star star-gold"></i>
+                                <i class="fas fa-star star-gold"></i>
+                                <i class="fas fa-star-half-alt star-gold"></i>
+                                <span class="text-xs text-gray-500 ml-2">(4.7/5)</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-lg shadow-md overflow-hidden product-card">
+                        <img src="Images/8.jpg" alt="Dress 4" class="w-full h-80 object-cover">
+                        <div class="p-5">
+                            <h3 class="text-lg font-bold text-gray-800">Black with gray Sundress</h3>
+                            <p class="text-gray-700 font-semibold mt-1">$125.00</p>
+                            <p class="text-gray-500 text-sm mt-2">Light, airy, and floral. Your perfect companion for a sunny day.</p>
+                            <div class="flex items-center mt-3">
+                                <i class="fas fa-star star-gold"></i>
+                                <i class="fas fa-star star-gold"></i>
+                                <i class="fas fa-star star-gold"></i>
+                                <i class="fas fa-star star-gold"></i>
+                                <i class="fas fa-star-half-alt star-gold"></i>
+                                <span class="text-xs text-gray-500 ml-2">(4.7/5)</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-lg shadow-md overflow-hidden product-card">
+                        <img src="Images/9.jpg" alt="Dress 4" class="w-full h-80 object-cover">
+                        <div class="p-5">
+                            <h3 class="text-lg font-bold text-gray-800">Chirt Sundress</h3>
+                            <p class="text-gray-700 font-semibold mt-1">$125.00</p>
+                            <p class="text-gray-500 text-sm mt-2">Light, airy, and floral. Your perfect companion for a sunny day.</p>
+                            <div class="flex items-center mt-3">
+                                <i class="fas fa-star star-gold"></i>
+                                <i class="fas fa-star star-gold"></i>
+                                <i class="fas fa-star star-gold"></i>
+                                <i class="fas fa-star star-gold"></i>
+                                <i class="fas fa-star-half-alt star-gold"></i>
+                                <span class="text-xs text-gray-500 ml-2">(4.7/5)</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-lg shadow-md overflow-hidden product-card">
+                        <img src="Images/10.jpg" alt="Dress 4" class="w-full h-80 object-cover">
+                        <div class="p-5">
+                            <h3 class="text-lg font-bold text-gray-800">Lighrt cotton shirt Sundress</h3>
+                            <p class="text-gray-700 font-semibold mt-1">$125.00</p>
+                            <p class="text-gray-500 text-sm mt-2">Light, airy, and floral. Your perfect companion for a sunny day.</p>
+                            <div class="flex items-center mt-3">
+                                <i class="fas fa-star star-gold"></i>
+                                <i class="fas fa-star star-gold"></i>
+                                <i class="fas fa-star star-gold"></i>
+                                <i class="fas fa-star star-gold"></i>
+                                <i class="fas fa-star-half-alt star-gold"></i>
+                                <span class="text-xs text-gray-500 ml-2">(4.7/5)</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-lg shadow-md overflow-hidden product-card">
+                        <img src="Images/11.jpg" alt="Dress 4" class="w-full h-80 object-cover">
+                        <div class="p-5">
+                            <h3 class="text-lg font-bold text-gray-800">Meadow Shirt</h3>
+                            <p class="text-gray-700 font-semibold mt-1">$125.00</p>
+                            <p class="text-gray-500 text-sm mt-2">Light, airy, and floral. Your perfect companion for a sunny day.</p>
+                            <div class="flex items-center mt-3">
+                                <i class="fas fa-star star-gold"></i>
+                                <i class="fas fa-star star-gold"></i>
+                                <i class="fas fa-star star-gold"></i>
+                                <i class="fas fa-star star-gold"></i>
+                                <i class="fas fa-star-half-alt star-gold"></i>
+                                <span class="text-xs text-gray-500 ml-2">(4.7/5)</span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Add more products as needed -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Us Page -->
+        <section id="contact" class="page hidden py-20">
+            <div class="container mx-auto px-6">
+                <div class="text-center">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-800">Get In Touch</h2>
+                    <p class="text-gray-600 mt-4">We'd love to hear from you. Fill out the form below or reach us at our studio.</p>
+                </div>
+                <div class="mt-12 max-w-4xl mx-auto grid md:grid-cols-2 gap-12 bg-white p-8 md:p-12 rounded-lg shadow-xl">
+                    <!-- Contact Form -->
+                    <form id="contact-form">
+                        <div>
+                            <label for="name" class="block text-sm font-medium text-gray-700 mb-1">Name</label>
+                            <input type="text" id="name" name="name" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-gray-800 focus:border-transparent transition" required>
+                        </div>
+                        <div class="mt-6">
+                            <label for="email" class="block text-sm font-medium text-gray-700 mb-1">Email</label>
+                            <input type="email" id="email" name="email" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-gray-800 focus:border-transparent transition" required>
+                        </div>
+                        <div class="mt-6">
+                            <label for="message" class="block text-sm font-medium text-gray-700 mb-1">Message</label>
+                            <textarea id="message" name="message" rows="5" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-gray-800 focus:border-transparent transition" required></textarea>
+                        </div>
+                        <div class="mt-8">
+                            <button type="submit" class="w-full btn-animated bg-gray-800 text-white font-semibold py-3 px-8 rounded-lg shadow-lg">
+                                Send Message
+                            </button>
+                        </div>
+                        <p id="form-status" class="text-center mt-4 text-sm"></p>
+                    </form>
+                    <!-- Contact Info -->
+                    <div class="flex flex-col justify-center">
+                        <div class="flex items-start">
+                            <i class="fas fa-map-marker-alt text-2xl text-gray-700 mt-1"></i>
+                            <div class="ml-4">
+                                <h3 class="text-lg font-semibold text-gray-800">Our Studio</h3>
+                                <p class="text-gray-600">123 Fashion Avenue, Milan, Italy</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start mt-8">
+                            <i class="fas fa-envelope text-2xl text-gray-700 mt-1"></i>
+                            <div class="ml-4">
+                                <h3 class="text-lg font-semibold text-gray-800">Email Us</h3>
+                                <p class="text-gray-600">contact@welcord.com</p>
+                            </div>
+                        </div>
+                         <div class="flex items-start mt-8">
+                            <i class="fas fa-phone text-2xl text-gray-700 mt-1"></i>
+                            <div class="ml-4">
+                                <h3 class="text-lg font-semibold text-gray-800">Call Us</h3>
+                                <p class="text-gray-600">+39 02 1234 5678</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-12">
+        <div class="container mx-auto px-6 text-center">
+            <p class="brand-logo text-2xl font-bold">WELCORD</p>
+            <p class="my-4 text-gray-400">Defining elegance and style since 2024.</p>
+            <div class="flex justify-center space-x-6 mt-4">
+                <a href="#" class="text-gray-400 hover:text-white transition"><i class="fab fa-instagram text-xl"></i></a>
+                <a href="#" class="text-gray-400 hover:text-white transition"><i class="fab fa-facebook-f text-xl"></i></a>
+                <a href="#" class="text-gray-400 hover:text-white transition"><i class="fab fa-pinterest text-xl"></i></a>
+            </div>
+            <p class="text-sm text-gray-500 mt-8">&copy; 2025 WELCORD. All Rights Reserved.</p>
+        </div>
+    </footer>
+    <script src="Welcord.js"></script>
+</body>
+</html>
